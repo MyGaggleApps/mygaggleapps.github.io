@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>My Gaggle: Pet Care &amp; Records</title>
+<meta name="description" content="My Gaggle: pet care and records for iPhone, iPad and Apple Watch. No account, no ads, 2 pets free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Gaggle">
+<meta property="og:title" content="My Gaggle: Pet Care &amp; Records">
+<meta property="og:description" content="My Gaggle: pet care and records for iPhone, iPad and Apple Watch. No account, no ads, 2 pets free.">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* Draft landing page additions (2026-12-18). Uses only the shared variables in ../style.css, so Light and Dark follow it. */
+.hook { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 1.25rem; }
+.devices { font-size: 1.0625rem; font-weight: 600; color: var(--accent); margin: 0 0 1rem; }
+.shots {
+  list-style: none; margin: 2.25rem -1.25rem 0; padding: 0.25rem 1.25rem 0.75rem; scroll-padding-inline: 1.25rem;
+  display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.shots:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r); }
+.shots li { flex: 0 0 min(64vw, 16rem); scroll-snap-align: center; margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 0 0 0.5px var(--sep); }
+@media (min-width: 46rem) {
+  .shots { justify-content: center; overflow-x: visible; margin: 2.25rem 0 0; padding: 0.25rem 0 0.75rem; }
+  .shots li { flex: 0 1 16rem; }
+}
+.again { text-align: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6.6" cy="10" rx="1.8" ry="2.3"/><ellipse cx="10" cy="6.4" rx="1.9" ry="2.4"/><ellipse cx="14" cy="6.4" rx="1.9" ry="2.4"/><ellipse cx="17.4" cy="10" rx="1.8" ry="2.3"/><path d="M12 11.6c-2.6 0-5 2.9-5 5.2 0 1.6 1.2 2.6 2.7 2.6 1 0 1.5-.5 2.3-.5s1.3.5 2.3.5c1.5 0 2.7-1 2.7-2.6 0-2.3-2.4-5.2-5-5.2z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8 12.3l2.7 2.7 5.4-5.6"/></g></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="rotate(-45 12 12)"><rect x="4" y="8.4" width="16" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/></g></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.6"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M12 10.8v5.4M9.3 13.5h5.4"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.4" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.6" cy="9.4" r="2.4"/><path d="M16.2 14.2c2.3-.1 4 1.4 4.4 3.9"/></g></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="9.5" height="17" rx="2.2"/><path d="M6.6 17.4h2.3"/><rect x="14.6" y="9" width="6.4" height="7.6" rx="2"/><path d="M16 9V7.2h3.6V9M16 16.6v1.8h3.6v-1.8"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3.8l2.45 5 5.45.75-3.95 3.8.95 5.4L12 16.2l-4.9 2.55.95-5.4L4.1 9.55l5.45-.75z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.6" rx="2.3"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5.8" width="17.2" height="12.6" rx="2.3"/><path d="M4.6 7.4l7.4 5.4 7.4-5.4"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to what My Gaggle does</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://mygaggleapps.github.io/">
+      <picture><source srcset="../logo-dark.png" media="(prefers-color-scheme: dark)"><img src="../logo.png" alt="" width="28" height="28"></picture>
+      <span>My Gaggle</span>
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="https://mygaggleapps.github.io/" >Home</a>
+      <a href="https://mygaggleapps.github.io/support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-band">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="hook">Did anyone feed the dog?</p>
+      <picture><source srcset="../logo-dark.png" media="(prefers-color-scheme: dark)"><img class="app-icon" src="../logo.png" alt="" width="128" height="128"></picture>
+      <h1 class="title"><span class="name">My Gaggle</span><span class="vh">: </span><span class="kind">Pet Care &amp; Records</span></h1>
+      <p class="subtitle">Feeding, meds &amp; vet visits</p>
+      <p class="devices">For iPhone, iPad and Apple Watch</p>
+      <p class="promo">No account, no ads, 2 pets free. Log feedings and meds in one tap, get dose reminders, and share care with your household. Your data stays on your device and iCloud.</p>
+      <a class="store" href="https://apps.apple.com/app/apple-store/id6828230065?pt=129695183&amp;ct=meta-wide-2026-12&amp;mt=8"><img src="../app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+    </div>
+  <ul class="shots" tabindex="0" aria-label="App Store screenshots">
+    <li><img src="../img/01-tasks.jpg" alt="My Gaggle on iPhone: today's tasks. Everyone's day in one place." width="540" height="1174" decoding="async"></li>
+    <li><img src="../img/02-home.jpg" alt="My Gaggle on iPhone: Leia's pet page. Everything about Leia on one page." width="540" height="1174" loading="lazy" decoding="async"></li>
+    <li><img src="../img/07-caresheet.jpg" alt="My Gaggle on iPhone: Maggie's care sheet, ready to share." width="540" height="1174" loading="lazy" decoding="async"></li>
+  </ul>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <p class="intro">My Gaggle helps you look after your pets, alone or with the people who share the work. Open the app and add your first pet; there's no account to make.</p>
+
+  <div class="stack features">
+    <section class="row feature" style="--c:var(--feed)" aria-labelledby="f1">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-paw"/></svg></span>
+      <div class="fbody"><h2 id="f1">For every kind of pet</h2>
+      <p>Dogs, cats, horses, rabbits, birds, reptiles, fish and small mammals, or type in any other pet by name.</p></div>
+    </section>
+    <section class="row feature" style="--c:var(--teal)" aria-labelledby="f2">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-check"/></svg></span>
+      <div class="fbody"><h2 id="f2">One tap logging</h2>
+      <p>Log a feeding, meds, a walk, the litter box, weight or a note with one tap. You'll see a check mark and an Undo button, so a mistaken tap is easy to take back. If someone fed Maggie ten minutes ago, My Gaggle asks before logging it twice.</p></div>
+    </section>
+    <section class="row feature" style="--c:var(--meds)" aria-labelledby="f3">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-pill"/></svg></span>
+      <div class="fbody"><h2 id="f3">Medications and reminders</h2>
+      <p>Set up medications, vitamins, supplements and flea and tick preventives with dose times and an optional end date. Reminders arrive at each dose time, and you can tap Mark given right from the notification. If a dose wasn't logged two hours after it was due, or a reminder was snoozed twice, the adults in the household get an alert.</p></div>
+    </section>
+    <section class="row feature" style="--c:var(--rose)" aria-labelledby="f4">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-case"/></svg></span>
+      <div class="fbody"><h2 id="f4">Vet visits and appointments</h2>
+      <p>Save your regular vet, book appointments with prep notes, add them to your calendar, and get a reminder the evening before. Keep vaccine records in one place. Each pet's emergency vet card calls your regular vet or a saved 24/7 clinic, and asks before dialing.</p></div>
+    </section>
+    <section class="row feature" style="--c:var(--walk)" aria-labelledby="f5">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-people"/></svg></span>
+      <div class="fbody"><h2 id="f5">Share care with your household</h2>
+      <p>Invite family and sitters through iCloud, each with a role: Primary and Adult for full care, Helper with simple Done buttons, Sitter on the dates you choose, and Viewer to look without logging. A care sheet gathers food, meds, vet details and quirks for whoever is looking after your pets.</p></div>
+    </section>
+    <section class="row feature" style="--c:var(--water)" aria-labelledby="f6">
+      <span class="ic" aria-hidden="true"><svg class="g"><use href="#i-devices"/></svg></span>
+      <div class="fbody"><h2 id="f6">iPhone Duo, iPad, Apple Watch and widgets</h2>
+      <p>On iPhone Duo, the open screen shows a Today column beside your pets, and half open it becomes a status board you can read from across the room. Log from Apple Watch, see each pet's day in Home Screen and Lock Screen widgets, follow the next dose as a Live Activity, or ask Siri to log a feeding.</p></div>
+    </section>
+  </div>
+
+  <section class="section plans" aria-labelledby="f7">
+    <div class="plans-head">
+      <span class="ic" style="--c:var(--gold)" aria-hidden="true"><svg class="g"><use href="#i-star"/></svg></span>
+      <h2 id="f7">Free, Household and Farm</h2>
+    </div>
+    <div class="plans-cols">
+      <p>Feeding, medication reminders, reminders at a time, one location reminder, missed medicine and turned down meal alerts, dose Live Activities, the emergency vet card, your first PDF of each kind and your records are always free. Two pets and sharing with one other person are free too.</p>
+      <p>My Gaggle Household is an optional subscription. It adds more alerts when something changes, reports and trends, vet ready PDFs, location reminders that repeat, and more pets and people. My Gaggle Farm is everything in Household, for 10 or more animals. The app shows prices for your country before you buy.</p>
+    </div>
+  </section>
+
+  <p class="section again"><a class="store" href="https://apps.apple.com/app/apple-store/id6828230065?pt=129695183&amp;ct=meta-wide-2026-12&amp;mt=8"><img src="../app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></p>
+
+  <div class="section duo">
+    <section class="panel" aria-labelledby="f8">
+      <span class="ic" style="--c:var(--teal)" aria-hidden="true"><svg class="g"><use href="#i-lock"/></svg></span>
+      <h2 id="f8">Your data stays yours</h2>
+      <p>Your pets' records stay on your device and in your own iCloud, and we can't see them. Anonymous usage counts are shared only if you turn that on, and you can see exactly what would be sent. Read the <a href="https://mygaggleapps.github.io/mygaggle-legal/PRIVACY.html">Privacy Policy</a>.</p>
+    </section>
+    <section class="panel" aria-labelledby="f9">
+      <span class="ic" style="--c:var(--teal)" aria-hidden="true"><svg class="g"><use href="#i-mail"/></svg></span>
+      <h2 id="f9">Questions or ideas?</h2>
+      <p>We'd love to hear from you. Visit <a href="https://mygaggleapps.github.io/support.html">Support</a> or write to <a href="mailto:MyGaggleApp@gmail.com">MyGaggleApp@gmail.com</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="team"><picture><source srcset="../logo-dark.png" media="(prefers-color-scheme: dark)"><img src="../logo.png" alt="" width="22" height="22"></picture>My Gaggle Team</p>
+    <p class="mail"><a href="mailto:MyGaggleApp@gmail.com">MyGaggleApp@gmail.com</a></p>
+    <nav aria-label="Footer">
+      <a href="https://mygaggleapps.github.io/">Home</a>
+      <a href="https://mygaggleapps.github.io/support.html">Support</a>
+      <a href="https://mygaggleapps.github.io/mygaggle-legal/PRIVACY.html">Privacy Policy</a>
+      <a href="https://mygaggleapps.github.io/mygaggle-legal/TERMS">Terms of Use</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
